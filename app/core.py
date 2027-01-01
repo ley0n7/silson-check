@@ -29,7 +29,7 @@ try:  # 새 판 규칙 상태. auto_checked·held를 화면 안내 한 줄로 �
 except Exception:  # noqa: BLE001
     version_state = None
 
-try:  # 진짜 입구(검색·답변). 아직 없으면 임시 흐름을 씁니다.
+try:  # 검색·LLM 답변. 불러오지 못하면 계산만 하는 답변(app/demo_answer.py)을 씁니다.
     from retrieval.pipeline import answer as real_answer  # type: ignore
     from retrieval.pipeline import fatigue_signal  # type: ignore  질문 문장의 단순 피로 신호(판정은 안 함)
 except Exception:  # noqa: BLE001

@@ -1,12 +1,13 @@
-"""화면을 먼저 돌려 보기 위한 임시 답변 흐름. 검색·LLM은 쓰지 않습니다.
+"""계산만 하는 답변. 검색·LLM 없이 판 고르기와 금액 계산 결과로 3층 답변을 만듭니다.
 
-진짜 입구는 retrieval/pipeline.py의 answer()(검색·답변)다. 검색·LLM을 끄거나 계산이 멈추면
-app/core.py의 get_answer()가 이 파일의 answer_demo()를 부릅니다. 판 고르기는 data/versions.py의 select_version()을 씁니다.
+기본 답변은 retrieval/pipeline.py의 answer()(검색·LLM)입니다. 검색·LLM을 끄거나 계산이 CalcNotSupported·RuleTableError로
+멈추면 app/core.py의 get_answer()가 이 파일의 answer_demo()를 부릅니다.
 
-    흐름: 증권 → select_version() → CalcInput → rules.calc.calculate()(진짜) → 3층 Answer
+    흐름: 증권 → select_version() → CalcInput → rules.calc.calculate() → 3층 Answer
 
-- 금액은 규칙표·계산 결과만 씁니다(LLM 없음). 계산이 아직 안 되는 경우(CalcNotSupported)는 멈추지 않고 안내 문장으로 바꿉니다.
-- ② 층은 계산 결과의 주의 코드 문장(코드표)만 보여 줍니다. 금감원·복지부 문서 검색은 answer()가 붙으면 생깁니다.
+- 금액은 규칙표·계산 결과만 씁니다. 아직 계산하지 않는 경우는 멈추지 않고 안내 문장으로 바꿉니다.
+- ② 층은 계산 결과의 주의 코드 문장(코드표)만 보여 줍니다. 금감원·복지부 문서를 찾아 보여 주는 것은 answer()가 합니다.
+- 문서·판 목록, 규칙표, 조각을 읽는 함수는 app/core.py와 api/service.py도 함께 씁니다.
 """
 
 from __future__ import annotations
