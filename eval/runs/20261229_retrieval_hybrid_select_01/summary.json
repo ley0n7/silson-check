@@ -1,0 +1,21 @@
+{
+  "run_id": "20261229_retrieval_hybrid_select_01",
+  "config_id": "retrieval_hybrid_select",
+  "created_at": "2026-12-29T13:41:40.496250Z",
+  "n_items": 24,
+  "hit_at_k": 1.0,
+  "mrr": 0.8680555555555555,
+  "recall_at_k": 1.0,
+  "amount_match": null,
+  "extraction_accuracy": null,
+  "citation_accuracy": null,
+  "version_accuracy": null,
+  "layer_confusion_rate": null,
+  "ask_back_rate": null,
+  "refusal_rate": null,
+  "faithfulness_sample": null,
+  "prompt_tokens": null,
+  "completion_tokens": null,
+  "schema_version": "0.9",
+  "note": "Hybrid + Evidence Selection · 검색만 채점(답변 LLM 없음) · 24문항"
+}

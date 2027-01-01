@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 0 800 908" width="800" height="908" role="img" aria-labelledby="title">
+  <title id="title">실손Check 구조: 화면, API, 약관 판 고르기, 금액 계산, 근거 검색, LLM 설명, 원문 대조, 세 층 답변</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6B7B"/></marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; text-anchor: middle; fill: #21262B; }
+      .t { font-size: 17px; font-weight: 700; }
+      .s { font-size: 14px; fill: #4A5560; }
+      .b { font-size: 14px; fill: #4A5560; }
+      .l { fill: none; stroke: #5B6B7B; stroke-width: 1.5; stroke-linejoin: round; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="100" width="800" height="908" rx="16" fill="#F4F6F8"/>
+  <path d="M300 78V110" class="l"/>
+  <path d="M300 162V194" class="l"/>
+  <path d="M300 264V330" class="l"/>
+  <path d="M300 400V434" class="l"/>
+  <path d="M300 504V538" class="l"/>
+  <path d="M300 608V642" class="l"/>
+  <path d="M300 694V726" class="l"/>
+  <path d="M300 778V810" class="l"/>
+  <path d="M460 218H740V330" class="l"/>
+  <path d="M660 332V246H462" class="l"/>
+  <path d="M460 366H496V846H462" class="l"/>
+  <rect x="254" y="286" width="92" height="22" fill="#F4F6F8"/>
+  <text x="300" y="302" class="b">지원하는 판</text>
+  <rect x="545" y="190" width="110" height="22" fill="#F4F6F8"/>
+  <text x="600" y="206" class="b">목록에 없는 판</text>
+  <rect x="474" y="586" width="44" height="22" fill="#F4F6F8"/>
+  <text x="496" y="602" class="b">금액</text>
+  <rect x="140" y="28" width="320" height="50" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="59" class="t">화면 (Svelte)</text>
+  <rect x="140" y="112" width="320" height="50" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="143" class="t">API (FastAPI)</text>
+  <rect x="140" y="196" width="320" height="68" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="224" class="t">약관 판 고르기</text>
+  <text x="300" y="247" class="s">증권의 상품명·계약일</text>
+  <rect x="140" y="332" width="320" height="68" rx="12" fill="#DFE5EC" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="360" class="t">금액 계산</text>
+  <text x="300" y="383" class="s">규칙표 + 계산 코드</text>
+  <rect x="140" y="436" width="320" height="68" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="464" class="t">근거 검색</text>
+  <text x="300" y="487" class="s">BM25 + 임베딩, 판·시행일 필터</text>
+  <rect x="140" y="540" width="320" height="68" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="568" class="t">근거 5개 고르기</text>
+  <text x="300" y="591" class="s">계산에 쓴 조항 포함</text>
+  <rect x="140" y="644" width="320" height="50" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="675" class="t">LLM이 설명 문장 초안 작성</text>
+  <rect x="140" y="728" width="320" height="50" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="759" class="t">문장마다 원문과 대조</text>
+  <rect x="140" y="812" width="320" height="68" rx="12" fill="#DFE5EC" stroke="#778899" stroke-width="1.5"/>
+  <text x="300" y="840" class="t">세 층으로 답변</text>
+  <text x="300" y="863" class="s">금액은 계산 결과 사용</text>
+  <rect x="540" y="332" width="320" height="68" rx="12" fill="#FFFFFF" stroke="#778899" stroke-width="1.5"/>
+  <text x="700" y="360" class="t">약관 가져오기 에이전트</text>
+  <text x="700" y="383" class="s">공시실 → 등록 → 규칙 자동 확인</text>
+</svg>

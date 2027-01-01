@@ -1,0 +1,29 @@
+# 실손Check 공용 패키지 (설치: pip install -r requirements.txt)
+# 버전은 CONTRACT.md 1장에서 데이터 형식 약속을 점검한 조합입니다. 버전을 바꾸면 CONTRACT.md 1장도 함께 고칩니다.
+
+# 데이터 형식 (schemas.py)
+pydantic==2.14.1
+
+# 약관 PDF 추출·청킹 (data/)
+pdfplumber==0.11.10
+kiwipiepy==0.24.0
+
+# 검색 (retrieval/)
+rank_bm25==0.2.2
+chromadb==1.5.9
+langchain-chroma==1.1.0
+
+# 답변 생성 (retrieval/)
+langchain-openai==1.7.2
+openai==3.8.0
+python-dotenv==1.2.4
+
+# API 서버 (api/). 2026-10-28 Windows .venv에서 설치·확인
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+httpx==0.28.1  # FastAPI TestClient(api/test_api.py)
+
+# 참고
+# - 2026-10-23 Windows·Python 3.12.10 가상환경에서 이 파일로 설치하고 `python schemas.py` 통과를 확인했습니다(chromadb 필터 점검 포함).
+# - data/check_chunks.py의 원문 대조표는 pdftotext(poppler)를 씁니다. pip가 아니라 따로 설치합니다(Windows: poppler 배포판, macOS: brew install poppler).

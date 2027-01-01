@@ -1,0 +1,180 @@
+/* 실손Check 공통 디자인
+   구조: 위 진행 단계 | 가운데 한 열(--page) | 가장자리 유리판 배경(lib/GlassBackdrop.svelte).
+   색은 네 가지(--ink --gray --ground --point)가 기본이고, 나머지는 읽기 쉽게 밝기만 바꾼 값입니다.
+   입력 칸·버튼·상자·알림 모양은 이 파일에만 두고, 컴포넌트에는 배치만 적습니다. */
+:root {
+  /* 기본 네 가지 */
+  --ink: #21262b;
+  --gray: #a9a9a9;
+  --ground: #f1f1f1;
+  --point: #778899;
+
+  /* 글자: 바탕과 유리판 위에서 대비 4.5:1 이상 */
+  --ink-2: #3a424a;
+  --ink-3: #4e5862;
+  /* 포인트: 채움은 --point(흰 글자는 19px 굵게), 글자·초점은 --point-deep */
+  --point-press: #627383;
+  --point-deep: #465564;
+  --point-soft: #dfe5eb;
+  /* 면 */
+  --surface: rgba(255, 255, 255, 0.55);
+  --solid: #f8f9fa;
+  --soft: #e8ebee;
+  --mark: #cfd8e1;
+  /* 선: 구분선 · 보조 테두리 · 입력 칸과 상자 */
+  --line: #c6cdd4;
+  --line-2: var(--gray);
+  --line-ctl: #4a5259;
+  /* 오류만 색이 다릅니다 */
+  --danger: #9b2c22; --danger-soft: #f5e4e1;
+
+  --r-panel: 14px; --r-ctl: 12px; --r-pill: 999px;
+  --page: 1050px;
+  --gutter: 48px;
+  --head-h: 112px;
+  --font: 'SUIT Variable', SUIT, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --fs-title: clamp(28px, 4.5vw, 64px);
+  --fs-lead: clamp(16px, 1.55vw, 22px);
+  --fs-ctl: 18px;
+  --ring: 0 0 0 4px color-mix(in srgb, var(--point) 32%, transparent);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* 고정된 머리와 아래 막대에 초점이 가리지 않게 */
+html { scroll-padding: calc(var(--head-h) + 16px) 0 24px; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--point-deep); outline-offset: 3px; border-radius: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- 화면 제목: 입력 단계와 결과가 함께 씁니다 ---------- */
+.q-head h1 { font-size: var(--fs-title); font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; }
+.q-head p { font-size: var(--fs-lead); margin-top: 8px; color: var(--ink); }
+
+/* ---------- 상자: 얇은 테두리에 살짝 비치는 면 ---------- */
+.box { background: var(--surface); border: 1px solid var(--line-ctl); border-radius: var(--r-panel); }
+
+/* ---------- 입력 칸 ---------- */
+.field { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.lbl, label.field > span:first-child { font-size: 19px; font-weight: 750; letter-spacing: -0.02em; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+em.req, em.opt { font-style: normal; font-weight: 500; font-size: 16px; color: var(--ink-3); letter-spacing: 0; }
+input[type='text'], input[type='number'], input[type='date'], select, textarea {
+  width: 100%; min-height: 56px; padding: 12px 18px; border-radius: var(--r-ctl); border: 1px solid var(--line-ctl); background-color: var(--surface);
+  font-size: var(--fs-ctl); font-weight: 500; transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+select {
+  appearance: none; padding-right: 52px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 18px center; background-size: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2321262b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+}
+input::placeholder, textarea::placeholder { color: #626c76; opacity: 1; }
+:is(input[type='text'], input[type='number'], input[type='date'], select, textarea) {
+  &:hover:not(:disabled) { background-color: var(--solid); border-color: var(--ink); }
+  &:focus { outline: none; background-color: var(--solid); border-color: var(--point-deep); box-shadow: var(--ring); }
+  &:disabled { background-color: var(--soft); border-color: var(--line-2); border-style: dashed; color: var(--ink-3); cursor: not-allowed; opacity: 1; }
+  &[aria-invalid='true'] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+  &[aria-invalid='true']:focus { box-shadow: 0 0 0 1px var(--danger), 0 0 0 5px color-mix(in srgb, var(--danger) 22%, transparent); }
+}
+input[type='date'] { height: 56px; }
+textarea { min-height: 180px; resize: vertical; line-height: 1.6; padding: 16px 18px; }
+
+/* 금액 칸: 오른쪽 정렬에 '원' */
+.won-in { position: relative; display: block; }
+.won-in input[type='text'] { height: 56px; font-size: 21px; font-weight: 750; padding-right: 50px; text-align: right; }
+.won-in span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ink-3); }
+
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; color: var(--ink); cursor: pointer; }
+.check input { margin-top: 4px; width: 19px; height: 19px; accent-color: var(--point-deep); flex: none; }
+
+.hint { font-size: 16px; color: var(--ink-3); line-height: 1.55; }
+
+/* 고르는 버튼: 칸 나눔(seg), 카드(opt), 알약(pill). 고른 것은 두꺼운 포인트 테두리와 블루그레이 면 */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.seg button, button.opt, .pill {
+  border: 1px solid var(--line-2); background: var(--surface); border-radius: var(--r-ctl); min-height: 56px; font-size: 17px; font-weight: 600; cursor: pointer;
+  transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { border-radius: var(--r-pill); min-height: 46px; padding: 0 20px; }
+:is(.seg button, button.opt, .pill) {
+  &:hover:not(:disabled) { border-color: var(--line-ctl); background: var(--solid); }
+  &:active:not(:disabled) { background: var(--point-soft); }
+  &:is([aria-pressed='true'], .on) { border-color: var(--point); background: var(--point-soft); box-shadow: inset 0 0 0 1.5px var(--point); font-weight: 800; }
+  &:disabled { color: var(--ink-3); border-style: dashed; cursor: not-allowed; }
+}
+
+/* ---------- 버튼: 주요(primary·next)는 포인트 채움, 보조(sec·quiet)는 테두리만 ---------- */
+.primary, .sec {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: var(--r-pill); cursor: pointer; line-height: 1.3; white-space: nowrap;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+.primary { width: 100%; min-height: 58px; padding: 8px 26px; border: 1px solid transparent; background: var(--point); color: #fff; font-size: 20px; font-weight: 750; }
+.sec { min-height: 54px; padding: 8px 26px; border: 1px solid var(--line-ctl); background: var(--surface); font-size: 18px; font-weight: 700; }
+.sec.next { min-height: 58px; padding: 8px 30px 8px 36px; border-color: transparent; background: var(--point); color: #fff; font-size: 20px; font-weight: 750; }
+.primary.quiet, .sec.next.quiet { border-color: var(--line-ctl); background: var(--surface); color: var(--ink); }
+.sec.small { min-height: 44px; padding: 6px 18px; font-size: 16px; justify-self: start; }
+.primary:hover:not(:disabled), .sec.next:hover:not(:disabled) { background: var(--point-press); }
+.primary:active:not(:disabled), .sec.next:active:not(:disabled) { background: var(--point-deep); }
+.sec:hover:not(:disabled), .primary.quiet:hover:not(:disabled), .sec.next.quiet:hover:not(:disabled) { background: var(--point-soft); border-color: var(--ink); }
+.sec.next:not(.quiet):hover:not(:disabled) { background: var(--point-press); border-color: transparent; }
+:is(.primary, .sec):disabled:not([aria-busy='true']) { background: var(--soft); border: 1px dashed var(--line-2); color: var(--ink-3); cursor: not-allowed; }
+.primary[aria-busy='true'] { cursor: progress; background: var(--point-press); border-color: transparent; color: #fff; }
+button.link {
+  background: none; border: 0; padding: 0; color: var(--ink-2); cursor: pointer; font-size: 16px; font-weight: 650;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2);
+}
+button.link:hover:not(:disabled) { color: var(--ink); text-decoration-color: var(--ink); }
+button.link:disabled { color: var(--ink-3); text-decoration: none; cursor: not-allowed; }
+.spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.4); border-top-color: #fff; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 알림: 기본은 연한 블루그레이, 오류만 빨강 ---------- */
+.note { border-radius: var(--r-ctl); padding: 14px 18px; font-size: 16px; line-height: 1.6; background: color-mix(in srgb, var(--point-soft) 75%, transparent); color: var(--ink); }
+.note.error { background: var(--danger-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 45%, transparent); }
+.note.error::before { content: '오류 · '; color: var(--danger); font-weight: 700; }
+details > summary { cursor: pointer; }
+
+/* ---------- 답변이 되물은 칸: 포인트 고리와 '답변에 필요해요' ---------- */
+.need > .lbl::after, label.need > span:first-child::after, .need > legend::after {
+  content: '답변에 필요해요'; color: var(--point-deep); font-weight: 800; font-size: 16px;
+}
+.need { border-radius: 14px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--point) 20%, transparent); }
+.flash-need { animation: need 1.4s var(--ease) 2; }
+@keyframes need { 40% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--point) 45%, transparent); } }
+
+/* ---------- 아래 이동 줄: 입력 단계와 결과가 함께 씁니다 ---------- */
+.w-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: auto -26px 0; padding: 26px 0 0; border-top: 1px solid var(--line-2); }
+.w-nav > :last-child { justify-self: end; }
+.w-nav > :first-child { justify-self: start; }
+.w-nav .where { font-size: 19px; font-weight: 500; white-space: nowrap; }
+
+@media (max-width: 1199px) {
+  :root { --gutter: 32px; }
+  .w-nav { margin-inline: 0; }
+}
+@media (max-width: 899px) {
+  html { scroll-padding-bottom: 110px; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 18px; --head-h: 72px; --fs-ctl: 17px; }
+  body { font-size: 16px; }
+  .lbl, label.field > span:first-child { font-size: 17px; }
+  .sec.next { padding: 8px 20px 8px 26px; }
+  .sec { padding-inline: 20px; }
+  .w-nav .where { font-size: 16px; }
+}
+@media (max-width: 379px) {
+  .w-nav { gap: 6px; }
+  .w-nav .sec, .w-nav .sec.next { padding-inline: 16px; }
+  .w-nav .sec svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
